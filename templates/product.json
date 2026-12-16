@@ -1,8 +1,33 @@
 {
   "sections": {
     "main": { "type": "main-product" },
-    "routine": { "type": "serum-routine" },
-    "faq": { "type": "serum-faq" }
+    "routine": {
+      "type": "serum-routine",
+      "settings": {
+        "eyebrow": "Application",
+        "title": "Routine Jour & Nuit",
+        "subtitle": "Appliquez matin et soir pour un teint unifié et lumineux."
+      },
+      "blocks": {
+        "r1": { "type": "step", "settings": { "title": "01 · Nettoyer", "body": "Nettoyez votre visage avec un soin doux pour préparer la peau à recevoir les actifs." } },
+        "r2": { "type": "step", "settings": { "title": "02 · Appliquer", "body": "Déposez quelques gouttes sur le visage et le cou, en insistant sur les zones marquées." } },
+        "r3": { "type": "step", "settings": { "title": "03 · Tapoter", "body": "Tapotez délicatement du bout des doigts jusqu'à absorption complète sans film gras." } },
+        "r4": { "type": "step", "settings": { "title": "04 · Hydrater", "body": "Le squalane végétal verrouille l'hydratation toute la journée pour une peau rebondie." } },
+        "r5": { "type": "step", "settings": { "title": "05 · Protéger", "body": "Le matin, terminez par une protection solaire SPF 30+ pour prévenir de nouvelles taches." } },
+        "r6": { "type": "step", "settings": { "title": "06 · Révéler", "body": "Semaine après semaine, le teint s'unifie et retrouve son éclat naturel." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    "faq": {
+      "type": "serum-faq",
+      "settings": { "title": "Questions fréquentes" },
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "À quels types de peau convient le Dark Spot Correcting Glow Serum ?", "answer": "Il convient à tous les types de peaux, y compris les peaux grasses, mixtes, sensibles ou sujettes aux imperfections, grâce à sa texture fluide non comédogène." } },
+        "q2": { "type": "faq", "settings": { "question": "Comment intégrer ce sérum dans ma routine matin et soir ?", "answer": "Après le nettoyage (et votre lotion tonique), appliquez quelques gouttes sur le visage et le cou, tapotez jusqu'à absorption puis appliquez votre crème hydratante." } },
+        "q3": { "type": "faq", "settings": { "question": "Faut-il appliquer une protection solaire avec ce sérum ?", "answer": "Oui, le matin, terminez toujours par une protection solaire SPF 30 ou plus pour protéger la peau des UV et éviter l'apparition de nouvelles taches." } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
   },
   "order": ["main", "routine", "faq"]
 }

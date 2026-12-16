@@ -1,0 +1,26 @@
+<section class="m-section" style="padding:56px 0;">
+  <div class="m-container">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;">
+      {% for i in (1..5) %}
+        {% assign fallback = 'mooyam-texture.jpg' %}
+        {% if i == 2 %}{% assign fallback = 'mooyam-coffret.jpg' %}{% endif %}
+        {% if i == 3 %}{% assign fallback = 'mooyam-duo.jpg' %}{% endif %}
+        {% if i == 4 %}{% assign fallback = 'mooyam-botanical.jpg' %}{% endif %}
+        {% if i == 5 %}{% assign fallback = 'mooyam-coffret.jpg' %}{% endif %}
+        <div style="border-radius:18px;overflow:hidden;height:210px;border:1px solid rgba(22,138,65,0.18);box-shadow:0 12px 28px rgba(6,22,13,0.12);">
+          <img src="{{ fallback | asset_url }}" alt="MÔOYAM Dark Spot Correcting Glow Serum" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Galerie Produit MÔOYAM",
+  "settings": [],
+  "presets": [
+    { "name": "Galerie Produit MÔOYAM" }
+  ]
+}
+{% endschema %}

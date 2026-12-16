@@ -1,13 +1,180 @@
 {
   "sections": {
-    "hero": { "type": "hero-serum" },
-    "ticker": { "type": "quote-ticker" },
-    "story": { "type": "serum-story" },
-    "highlights": { "type": "serum-highlights" },
-    "formulation": { "type": "serum-formulation" },
-    "routine": { "type": "serum-routine" },
-    "faq": { "type": "serum-faq" },
-    "testimonial": { "type": "serum-testimonial" }
+    "hero": {
+      "type": "hero-serum",
+      "settings": {
+        "pill_text": "Niacinamide 5 % · Squalane Végétal · Argousier",
+        "heading": "Osez",
+        "heading_italic": "révéler votre éclat",
+        "subheading": "Sérum éclat anti-taches 50 ml — Niacinamide 5 %, Squalane végétal & Argousier (5 $ – 15 $).",
+        "cta_label": "Commander",
+        "proof_text": "50 ml / 1,69 fl.oz · Résultats visibles dès 3 à 4 semaines",
+        "left_tag": "5 % NIACINAMIDE",
+        "left_title": "Action Anti-Taches",
+        "left_text": "Estompe taches brunes, marques post-acné et resserre les pores · 50 ml",
+        "right_tag": "★ 4.8 / 5 · SQUALANE",
+        "right_title": "Éclat & Hydratation",
+        "right_text": "Extrait d'argousier antioxydant · Texture fluide non grasse · 3–4 sem."
+      }
+    },
+    "ticker": {
+      "type": "quote-ticker",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "text": "Niacinamide 5 %" } },
+        "t2": { "type": "item", "settings": { "text": "Squalane végétal" } },
+        "t3": { "type": "item", "settings": { "text": "Extrait d'argousier" } },
+        "t4": { "type": "item", "settings": { "text": "Éclat continu" } },
+        "t5": { "type": "item", "settings": { "text": "50 ml / 1,69 fl.oz" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5"]
+    },
+    "story": {
+      "type": "serum-story",
+      "blocks": {
+        "s1": {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Notre formule signature",
+            "title": "La Force de l'Éclat",
+            "body": "Dosé à 5 % de Niacinamide activée (Vitamine B3) et enrichi en Squalane végétal, ce sérum cible l'hyperpigmentation, les taches solaires et les marques post-acné tout en régulant le sébum."
+          }
+        },
+        "s2": {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Formulé avec précision",
+            "title": "Douceur & Efficacité",
+            "body": "Son extrait d'argousier (Hippophae rhamnoides), riche en vitamine C et antioxydants, s'associe à une base aqueuse à la glycérine pour apaiser les rougeurs et raviver l'éclat sans film gras."
+          }
+        },
+        "s3": {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Votre rituel quotidien",
+            "title": "Hydratation Durable",
+            "body": "Formule non comédogène adaptée à tous les types de peaux (même grasses ou sensibles). En 3 à 4 semaines d'application matin et soir avec SPF 30+, le teint s'unifie visiblement."
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "highlights": {
+      "type": "serum-highlights",
+      "settings": {
+        "eyebrow": "Au cœur du sérum",
+        "title": "Pourquoi choisir MÔOYAM",
+        "stat_number": "20 000+",
+        "stat_label": "Clientes satisfaites à travers le monde"
+      },
+      "blocks": {
+        "h1": {
+          "type": "highlight",
+          "settings": {
+            "title": "Action Anti-Taches Ciblée",
+            "text": "Aide à estomper l'hyperpigmentation, les taches solaires et les marques post-acné tout en lissant le grain de peau."
+          }
+        },
+        "h2": {
+          "type": "highlight",
+          "settings": {
+            "title": "Complexe Botanique Pur",
+            "text": "Niacinamide 5 %, Squalane d'origine végétale et extrait de fruit d'argousier pour hydrater, protéger et illuminer."
+          }
+        },
+        "h3": {
+          "type": "highlight",
+          "settings": {
+            "title": "Tolérance Optimale",
+            "text": "Texture aqueuse ultra-légère, non comédogène, adaptée à tous les types de peaux, même sensibles."
+          }
+        }
+      },
+      "block_order": ["h1", "h2", "h3"]
+    },
+    "formulation": {
+      "type": "serum-formulation",
+      "settings": {
+        "eyebrow": "La formulation",
+        "title": "Des actifs purs et ciblés",
+        "subtitle": "Fabriqué par Guangdong Bisutang Biotechnology Co., Ltd. (EAN 6932616131905) : 5 % Niacinamide, Squalane végétal, Argousier et Glycérine dans un tube pompe hygiénique de 50 ml."
+      },
+      "blocks": {
+        "f1": {
+          "type": "step",
+          "settings": {
+            "title": "50 ml / 1,69 fl.oz",
+            "body": "Conditionné dans un tube pompe hygiénique de 50 ml (1,69 fl.oz) pour préserver la stabilité de la Niacinamide 5 % et du Squalane jusqu'à la dernière goutte."
+          }
+        },
+        "f2": {
+          "type": "step",
+          "settings": {
+            "title": "Pureté sans compromis",
+            "body": "Une formule pure, légère et non comédogène qui pénètre rapidement sans laisser de film gras ni obstruer les pores."
+          }
+        },
+        "f3": {
+          "type": "step",
+          "settings": {
+            "title": "L'équilibre devient éclat",
+            "body": "L'association équilibrée de Niacinamide 5 %, Squalane végétal et extrait d'argousier agit en synergie pour unifier le teint dès 3 à 4 semaines."
+          }
+        },
+        "f4": {
+          "type": "step",
+          "settings": {
+            "title": "Pas un simple sérum. Votre éclat.",
+            "body": "Bien plus qu'un sérum correcteur : un soin quotidien doux qui révèle l'éclat naturel de votre peau jour après jour."
+          }
+        }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"]
+    },
+    "routine": {
+      "type": "serum-routine",
+      "settings": {
+        "eyebrow": "Application",
+        "title": "Routine Jour & Nuit",
+        "subtitle": "Appliquez matin et soir pour un teint unifié et lumineux."
+      },
+      "blocks": {
+        "r1": { "type": "step", "settings": { "title": "01 · Nettoyer", "body": "Nettoyez votre visage avec un soin doux pour préparer la peau à recevoir les actifs." } },
+        "r2": { "type": "step", "settings": { "title": "02 · Appliquer", "body": "Déposez quelques gouttes sur le visage et le cou, en insistant sur les zones marquées." } },
+        "r3": { "type": "step", "settings": { "title": "03 · Tapoter", "body": "Tapotez délicatement du bout des doigts jusqu'à absorption complète sans film gras." } },
+        "r4": { "type": "step", "settings": { "title": "04 · Hydrater", "body": "Le squalane végétal verrouille l'hydratation toute la journée pour une peau rebondie." } },
+        "r5": { "type": "step", "settings": { "title": "05 · Protéger", "body": "Le matin, terminez par une protection solaire SPF 30+ pour prévenir de nouvelles taches." } },
+        "r6": { "type": "step", "settings": { "title": "06 · Révéler", "body": "Semaine après semaine, le teint s'unifie et retrouve son éclat naturel." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    "faq": {
+      "type": "serum-faq",
+      "settings": {
+        "title": "Questions fréquentes"
+      },
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "À quels types de peau convient le Dark Spot Correcting Glow Serum ?", "answer": "Il convient à tous les types de peaux, y compris les peaux grasses, mixtes, sensibles ou sujettes aux imperfections, grâce à sa texture fluide non comédogène." } },
+        "q2": { "type": "faq", "settings": { "question": "Comment intégrer ce sérum dans ma routine matin et soir ?", "answer": "Après le nettoyage (et votre lotion tonique), appliquez quelques gouttes sur le visage et le cou, tapotez jusqu'à absorption puis appliquez votre crème hydratante." } },
+        "q3": { "type": "faq", "settings": { "question": "Quels sont les actifs principaux et la contenance du flacon ?", "answer": "Tube pompe de 50 ml (1,69 fl.oz) formulé avec 5 % de Niacinamide activée, du Squalane d'origine végétale et de l'extrait de fruit d'argousier (Hippophae rhamnoides)." } },
+        "q4": { "type": "faq", "settings": { "question": "En quoi la Niacinamide 5 % et le Squalane végétal sont-ils efficaces ?", "answer": "La Niacinamide 5 % atténue les taches brunes et unifie le teint tout en régulant le sébum, tandis que le Squalane végétal scelle l'hydratation sans effet gras." } },
+        "q5": { "type": "faq", "settings": { "question": "Faut-il appliquer une protection solaire avec ce sérum ?", "answer": "Oui, le matin, terminez toujours par une protection solaire SPF 30 ou plus pour protéger la peau des UV et éviter l'apparition de nouvelles taches." } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    },
+    "testimonial": {
+      "type": "serum-testimonial",
+      "settings": {
+        "quote_title": "J'ai Retrouvé un Teint Lumineux",
+        "quote_body": "Ce sérum a transformé ma routine. En quelques semaines, mes taches brunes se sont estompées et ma peau reste hydratée et lumineuse toute la journée sans film gras.",
+        "author": "Sofia Laurent",
+        "cta_heading": "Révélez l'éclat de votre peau",
+        "cta_sub": "Formulé avec 5 % de Niacinamide activée, du Squalane végétal et de l'extrait d'argousier.",
+        "cta_label": "Commander"
+      }
+    },
+    "gallery": {
+      "type": "serum-gallery"
+    }
   },
   "order": [
     "hero",
@@ -17,6 +184,7 @@
     "formulation",
     "routine",
     "faq",
-    "testimonial"
+    "testimonial",
+    "gallery"
   ]
 }

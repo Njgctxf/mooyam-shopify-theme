@@ -1,7 +1,16 @@
 {
   "sections": {
     "main": { "type": "main-contact" },
-    "faq": { "type": "serum-faq" }
+    "faq": {
+      "type": "serum-faq",
+      "settings": { "title": "Questions fréquentes" },
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "À quels types de peau convient le Dark Spot Correcting Glow Serum ?", "answer": "Il convient à tous les types de peaux, y compris les peaux grasses, mixtes, sensibles ou sujettes aux imperfections, grâce à sa texture fluide non comédogène." } },
+        "q2": { "type": "faq", "settings": { "question": "Comment intégrer ce sérum dans ma routine matin et soir ?", "answer": "Après le nettoyage (et votre lotion tonique), appliquez quelques gouttes sur le visage et le cou, tapotez jusqu'à absorption puis appliquez votre crème hydratante." } },
+        "q3": { "type": "faq", "settings": { "question": "Quels sont les actifs principaux et la contenance du flacon ?", "answer": "Tube pompe de 50 ml (1,69 fl.oz) formulé avec 5 % de Niacinamide activée, du Squalane d'origine végétale et de l'extrait de fruit d'argousier (Hippophae rhamnoides)." } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
   },
   "order": ["main", "faq"]
 }
