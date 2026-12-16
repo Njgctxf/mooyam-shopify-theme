@@ -1,0 +1,60 @@
+<section class="m-dark-band">
+  <div class="m-container">
+    <div class="m-eyebrow" style="color:#6ee7b7;">{{ section.settings.eyebrow }}</div>
+    <h2 class="m-h2">{{ section.settings.title }}</h2>
+
+    <div class="m-cards-3">
+      {% for block in section.blocks %}
+        <div class="m-glass-card" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="m-stat-banner">
+      <div>
+        <div class="m-stat-num">{{ section.settings.stat_number }}</div>
+        <div style="font-size:15px;opacity:0.85;">{{ section.settings.stat_label }}</div>
+      </div>
+      {% assign order_url = '/products/mooyam-dark-spot-correcting-glow-serum' %}
+      {% if settings.featured_product != blank %}{% assign order_url = settings.featured_product.url %}{% endif %}
+      <a class="m-btn" href="{{ order_url }}">
+        <span>Commander maintenant</span>
+        <span class="m-btn-icon">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Points forts du sérum",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Au cœur du sérum" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Pourquoi choisir MÔOYAM" },
+    { "type": "text", "id": "stat_number", "label": "Chiffre clé", "default": "20 000+" },
+    { "type": "text", "id": "stat_label", "label": "Libellé", "default": "Clientes satisfaites à travers le monde" }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Atout",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Action Anti-Taches Ciblée" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Aide à estomper l'hyperpigmentation, les taches solaires et les marques post-acné tout en lissant le grain de peau." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Points forts du sérum",
+      "blocks": [
+        { "type": "highlight", "settings": { "title": "Action Anti-Taches Ciblée", "text": "Aide à estomper l'hyperpigmentation, les taches solaires et les marques post-acné tout en lissant le grain de peau." } },
+        { "type": "highlight", "settings": { "title": "Complexe Botanique Pur", "text": "Niacinamide 5 %, Squalane d'origine végétale et extrait de fruit d'argousier pour hydrater, protéger et illuminer." } },
+        { "type": "highlight", "settings": { "title": "Tolérance Optimale", "text": "Texture aqueuse ultra-légère, non comédogène, adaptée à tous les types de peaux, même sensibles." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

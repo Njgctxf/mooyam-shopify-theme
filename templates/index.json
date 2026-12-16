@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "hero": { "type": "hero-serum" },
+    "ticker": { "type": "quote-ticker" },
+    "story": { "type": "serum-story" },
+    "highlights": { "type": "serum-highlights" },
+    "formulation": { "type": "serum-formulation" },
+    "routine": { "type": "serum-routine" },
+    "faq": { "type": "serum-faq" },
+    "testimonial": { "type": "serum-testimonial" }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "story",
+    "highlights",
+    "formulation",
+    "routine",
+    "faq",
+    "testimonial"
+  ]
+}

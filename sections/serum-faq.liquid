@@ -1,0 +1,49 @@
+<section class="m-section" id="serum-faq">
+  <div class="m-container">
+    <div class="m-eyebrow">Support</div>
+    <h2 class="m-h2">{{ section.settings.title }}</h2>
+
+    <div class="m-acc-list">
+      {% for block in section.blocks %}
+        <div class="m-acc-item {% if forloop.first %}open{% endif %}" {{ block.shopify_attributes }}>
+          <button class="m-acc-trigger" type="button">
+            <span>{{ block.settings.question }}</span>
+            <span class="m-acc-plus">+</span>
+          </button>
+          <div class="m-acc-body">{{ block.settings.answer }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Questions fréquentes",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Questions fréquentes" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question / Réponse",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Réponse" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Questions fréquentes",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "À quels types de peau convient le Dark Spot Correcting Glow Serum ?", "answer": "Il convient à tous les types de peaux, y compris les peaux grasses, mixtes, sensibles ou sujettes aux imperfections, grâce à sa texture fluide non comédogène." } },
+        { "type": "faq", "settings": { "question": "Comment intégrer ce sérum dans ma routine matin et soir ?", "answer": "Après le nettoyage (et votre lotion tonique), appliquez quelques gouttes sur le visage et le cou, tapotez jusqu'à absorption puis appliquez votre crème hydratante." } },
+        { "type": "faq", "settings": { "question": "Quels sont les actifs principaux et la contenance du flacon ?", "answer": "Tube pompe de 50 ml (1,69 fl.oz) formulé avec 5 % de Niacinamide activée, du Squalane d'origine végétale et de l'extrait de fruit d'argousier (Hippophae rhamnoides)." } },
+        { "type": "faq", "settings": { "question": "En quoi la Niacinamide 5 % et le Squalane végétal sont-ils efficaces ?", "answer": "La Niacinamide 5 % atténue les taches brunes et unifie le teint tout en régulant le sébum, tandis que le Squalane végétal scelle l'hydratation sans effet gras." } },
+        { "type": "faq", "settings": { "question": "Faut-il appliquer une protection solaire avec ce sérum ?", "answer": "Oui, le matin, terminez toujours par une protection solaire SPF 30 ou plus pour protéger la peau des UV et éviter l'apparition de nouvelles taches." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "routine": { "type": "serum-routine" },
+    "faq": { "type": "serum-faq" }
+  },
+  "order": ["main", "routine", "faq"]
+}

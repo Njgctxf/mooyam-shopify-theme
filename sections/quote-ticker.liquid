@@ -1,0 +1,39 @@
+<section class="m-ticker" aria-label="Points clés">
+  <div class="m-ticker-track">
+    {% for i in (1..2) %}
+      {% for block in section.blocks %}
+        <span class="m-ticker-item">
+          <span>{{ block.settings.text }}</span>
+          <span class="m-ticker-dot" aria-hidden="true"></span>
+        </span>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bandeau défilant",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Mot-clé",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texte", "default": "Niacinamide 5 %" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau défilant",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Niacinamide 5 %" } },
+        { "type": "item", "settings": { "text": "Squalane végétal" } },
+        { "type": "item", "settings": { "text": "Extrait d'argousier" } },
+        { "type": "item", "settings": { "text": "Éclat continu" } },
+        { "type": "item", "settings": { "text": "50 ml / 1,69 fl.oz" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

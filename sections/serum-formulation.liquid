@@ -1,0 +1,51 @@
+<section class="m-section" id="serum-formulation">
+  <div class="m-container">
+    <div class="m-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="m-h2">{{ section.settings.title }}</h2>
+    <p style="max-width:680px;color:#2b4a38;font-size:16px;">{{ section.settings.subtitle }}</p>
+
+    <div class="m-acc-list">
+      {% for block in section.blocks %}
+        <div class="m-acc-item {% if forloop.first %}open{% endif %}" {{ block.shopify_attributes }}>
+          <button class="m-acc-trigger" type="button">
+            <span>{{ block.settings.title }}</span>
+            <span class="m-acc-plus">+</span>
+          </button>
+          <div class="m-acc-body">{{ block.settings.body }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "La formulation",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "La formulation" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Des actifs purs et ciblés" },
+    { "type": "textarea", "id": "subtitle", "label": "Sous-titre", "default": "Fabriqué par Guangdong Bisutang Biotechnology Co., Ltd. (EAN 6932616131905) : 5 % Niacinamide, Squalane végétal, Argousier et Glycérine dans un tube pompe hygiénique de 50 ml." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Pilier formule",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "50 ml / 1,69 fl.oz" },
+        { "type": "textarea", "id": "body", "label": "Description", "default": "Conditionné dans un tube pompe hygiénique de 50 ml (1,69 fl.oz) pour préserver la stabilité de la Niacinamide 5 % et du Squalane jusqu'à la dernière goutte." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "La formulation",
+      "blocks": [
+        { "type": "step", "settings": { "title": "50 ml / 1,69 fl.oz", "body": "Conditionné dans un tube pompe hygiénique de 50 ml (1,69 fl.oz) pour préserver la stabilité de la Niacinamide 5 % et du Squalane jusqu'à la dernière goutte." } },
+        { "type": "step", "settings": { "title": "Pureté sans compromis", "body": "Une formule pure, légère et non comédogène qui pénètre rapidement sans laisser de film gras ni obstruer les pores." } },
+        { "type": "step", "settings": { "title": "L'équilibre devient éclat", "body": "L'association équilibrée de Niacinamide 5 %, Squalane végétal et extrait d'argousier agit en synergie pour unifier le teint dès 3 à 4 semaines." } },
+        { "type": "step", "settings": { "title": "Pas un simple sérum. Votre éclat.", "body": "Bien plus qu'un sérum correcteur : un soin quotidien doux qui révèle l'éclat naturel de votre peau jour après jour." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

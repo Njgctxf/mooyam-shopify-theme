@@ -1,0 +1,64 @@
+<footer class="m-footer">
+  <div class="m-container">
+    <div class="m-footer-grid">
+      <div>
+        <div class="m-logo" style="margin-bottom:12px;">{{ section.settings.brand_name }}</div>
+        <p style="font-size:14px;color:rgba(246,242,228,0.72);max-width:320px;">
+          {{ section.settings.tagline }}
+        </p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="{{ routes.root_url }}">Accueil</a>
+        <a href="{{ routes.root_url }}#serum-story">Le Sérum</a>
+        <a href="{{ routes.root_url }}#serum-formulation">La Formulation</a>
+        <a href="{{ routes.root_url }}#serum-faq">Questions fréquentes</a>
+      </div>
+      <div>
+        <h4>Boutique</h4>
+        <a href="/products/mooyam-dark-spot-correcting-glow-serum">Commander le sérum</a>
+        <a href="{{ routes.cart_url }}">Mon panier</a>
+        <a href="/pages/contact">Contact &amp; Support</a>
+      </div>
+      <div>
+        <h4>Fabricant</h4>
+        <p style="font-size:13.5px;color:rgba(246,242,228,0.72);">
+          Guangdong Bisutang Biotechnology Co., Ltd.<br>
+          EAN : 6932616131905<br>
+          Format : 50 ml / 1,69 fl.oz
+        </p>
+      </div>
+    </div>
+
+    <div class="m-footer-bottom">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. Tous droits réservés.</span>
+      <span>{{ section.settings.bottom_note }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pied de page MÔOYAM",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nom de la marque",
+      "default": "MÔOYAM"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Description courte",
+      "default": "Dark Spot Correcting Glow Serum — Niacinamide 5 %, Squalane végétal & extrait d'argousier pour un teint lumineux et unifié."
+    },
+    {
+      "type": "text",
+      "id": "bottom_note",
+      "label": "Mention bas de page",
+      "default": "Soin Éclat Anti-Taches · 50 ml"
+    }
+  ]
+}
+{% endschema %}

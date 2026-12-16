@@ -1,0 +1,54 @@
+{% assign order_url = '/products/mooyam-dark-spot-correcting-glow-serum' %}
+{% if settings.featured_product != blank %}{% assign order_url = settings.featured_product.url %}{% endif %}
+
+<section class="m-cta-band">
+  <div class="m-container">
+    <div class="m-cta-grid">
+      <div>
+        <div class="m-eyebrow" style="color:#6ee7b7;">Avis &amp; Résultats</div>
+        <h2 class="m-h2" style="color:#fff;">« {{ section.settings.quote_title }} »</h2>
+        <p style="font-size:17px;color:rgba(246,242,228,0.88);margin-bottom:14px;line-height:1.65;">
+          {{ section.settings.quote_body }}
+        </p>
+        <p style="font-size:14px;color:#6ee7b7;font-weight:600;margin-bottom:32px;">— {{ section.settings.author }}</p>
+
+        <h3 style="font-family:var(--font-serif);font-size:38px;font-weight:400;color:#fff;margin-bottom:12px;">
+          {{ section.settings.cta_heading }}
+        </h3>
+        <p style="font-size:15px;color:rgba(246,242,228,0.8);margin-bottom:24px;">
+          {{ section.settings.cta_sub }}
+        </p>
+        <a class="m-btn" href="{{ order_url }}">
+          <span>{{ section.settings.cta_label }}</span>
+          <span class="m-btn-icon">→</span>
+        </a>
+      </div>
+
+      <div>
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: 'MÔOYAM Duo Éclat' }}
+        {% else %}
+          <img src="{{ 'mooyam-duo.jpg' | asset_url }}" alt="MÔOYAM Dark Spot Correcting Glow Serum" loading="lazy" />
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Témoignage & CTA final",
+  "settings": [
+    { "type": "text", "id": "quote_title", "label": "Titre avis", "default": "J'ai Retrouvé un Teint Lumineux" },
+    { "type": "textarea", "id": "quote_body", "label": "Texte avis", "default": "Ce sérum a transformé ma routine. En quelques semaines, mes taches brunes se sont estompées et ma peau reste hydratée et lumineuse toute la journée sans film gras." },
+    { "type": "text", "id": "author", "label": "Auteur", "default": "Sofia Laurent" },
+    { "type": "text", "id": "cta_heading", "label": "Titre CTA", "default": "Révélez l'éclat de votre peau" },
+    { "type": "textarea", "id": "cta_sub", "label": "Sous-titre CTA", "default": "Formulé avec 5 % de Niacinamide activée, du Squalane végétal et de l'extrait d'argousier." },
+    { "type": "text", "id": "cta_label", "label": "Texte du bouton", "default": "Commander" },
+    { "type": "image_picker", "id": "image", "label": "Image CTA" }
+  ],
+  "presets": [
+    { "name": "Témoignage & CTA final" }
+  ]
+}
+{% endschema %}

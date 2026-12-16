@@ -1,0 +1,85 @@
+<section class="m-container">
+  <div class="m-product-grid">
+    <div>
+      <div style="border-radius:28px;background:radial-gradient(circle at 50% 45%,#124024,#071e11);padding:34px;height:480px;display:flex;align-items:center;justify-content:center;">
+        {% if product.featured_image != blank %}
+          <img id="m-prod-main" src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title | escape }}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;" />
+        {% else %}
+          <img id="m-prod-main" src="{{ 'mooyam-tube-cutout.png' | asset_url }}" alt="{{ product.title | escape }}" style="max-width:100%;max-height:100%;object-fit:contain;" />
+        {% endif %}
+      </div>
+
+      {% if product.images.size > 1 %}
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px;">
+          {% for img in product.images limit: 5 %}
+            <button type="button" onclick="document.getElementById('m-prod-main').src='{{ img | image_url: width: 900 }}'" style="border:2px solid rgba(22,138,65,0.25);border-radius:12px;padding:3px;height:72px;background:#fff;cursor:pointer;overflow:hidden;">
+              <img src="{{ img | image_url: width: 240 }}" alt="{{ product.title | escape }}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="m-order-card">
+      <div style="font-size:13px;color:#355442;margin-bottom:8px;">★★★★★ <strong>4.8 / 5</strong> · +20 000 clientes</div>
+      <h1 style="font-family:var(--font-serif);font-size:40px;font-weight:400;line-height:1.1;margin-bottom:10px;">
+        {{ product.title | default: 'MÔOYAM Dark Spot Correcting Glow Serum' }}
+      </h1>
+      <div id="m-live-price" style="font-size:26px;font-weight:700;color:var(--mooyam-emerald);margin-bottom:16px;">
+        {{ product.selected_or_first_available_variant.price | money }}
+      </div>
+
+      <div style="font-size:15px;color:#2b4a38;margin-bottom:22px;">
+        {{ product.description }}
+      </div>
+
+      {% assign current_variant = product.selected_or_first_available_variant %}
+      <input type="hidden" id="m-variant-id" value="{{ current_variant.id }}" />
+
+      {% if product.variants.size > 1 %}
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mooyam-emerald);margin-bottom:8px;">Choisissez votre format</div>
+        <div id="m-variant-list">
+          {% for variant in product.variants %}
+            <label class="m-pack {% if variant.id == current_variant.id %}active{% endif %}" onclick="selectShopifyVariant(this, {{ variant.id }}, '{{ variant.price | money | escape }}')">
+              <span style="font-weight:600;">{{ variant.title }}</span>
+              <span style="font-weight:700;">{{ variant.price | money }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div style="display:flex;align-items:center;gap:14px;margin:18px 0 22px;">
+        <label for="m-qty-input" style="font-size:14px;font-weight:600;">{{ 'products.product.quantity' | t }}</label>
+        <input id="m-qty-input" class="m-input" type="number" min="1" max="10" value="1" style="width:90px;margin:0;text-align:center;" />
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <button id="m-add-to-cart" type="button" class="m-btn m-btn-emerald" {% unless current_variant.available %}disabled{% endunless %}>
+          <span>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+          <span class="m-btn-icon">+</span>
+        </button>
+
+        <button id="m-buy-now" type="button" class="m-btn" {% unless current_variant.available %}disabled{% endunless %}>
+          <span>{{ 'products.product.buy_now' | t }}</span>
+          <span class="m-btn-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function selectShopifyVariant(el, id, priceText) {
+    document.querySelectorAll('#m-variant-list .m-pack').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('m-variant-id').value = id;
+    document.getElementById('m-live-price').textContent = priceText;
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Fiche produit MÔOYAM",
+  "settings": []
+}
+{% endschema %}

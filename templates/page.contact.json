@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-contact" },
+    "faq": { "type": "serum-faq" }
+  },
+  "order": ["main", "faq"]
+}

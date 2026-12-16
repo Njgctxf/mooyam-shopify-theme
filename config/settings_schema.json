@@ -1,0 +1,50 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "MÔOYAM Glow Botanical",
+    "theme_version": "1.0.0",
+    "theme_author": "MÔOYAM",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Couleurs & Identité",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_emerald",
+        "label": "Vert botanique principal",
+        "default": "#168a41"
+      },
+      {
+        "type": "color",
+        "id": "color_emerald_bright",
+        "label": "Vert lumineux (accents)",
+        "default": "#28c766"
+      },
+      {
+        "type": "color",
+        "id": "color_forest",
+        "label": "Vert forêt profond",
+        "default": "#092213"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Crème ivoire",
+        "default": "#f6f2e4"
+      },
+      {
+        "type": "color",
+        "id": "color_berry",
+        "label": "Accent argousier",
+        "default": "#b92b47"
+      },
+      {
+        "type": "product",
+        "id": "featured_product",
+        "label": "Produit principal (Sérum MÔOYAM)"
+      }
+    ]
+  }
+]

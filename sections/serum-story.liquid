@@ -1,0 +1,73 @@
+<section class="m-section" id="serum-story">
+  <div class="m-container">
+    {% for block in section.blocks %}
+      {% assign mod = forloop.index0 | modulo: 2 %}
+      <div class="m-story-grid {% if mod == 1 %}reverse{% endif %}" {{ block.shopify_attributes }}>
+        <div class="m-story-text">
+          <div class="m-eyebrow">{{ block.settings.eyebrow }}</div>
+          <h2 class="m-h2">{{ block.settings.title }}</h2>
+          <p>{{ block.settings.body }}</p>
+        </div>
+        <div class="m-story-media">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: block.settings.title }}
+          {% else %}
+            {% assign fallback_img = 'mooyam-coffret.jpg' %}
+            {% if forloop.index == 2 %}{% assign fallback_img = 'mooyam-texture.jpg' %}{% endif %}
+            {% if forloop.index == 3 %}{% assign fallback_img = 'mooyam-botanical.jpg' %}{% endif %}
+            <img src="{{ fallback_img | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" />
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Présentation du Sérum",
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Bloc histoire",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Notre formule signature" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "La Force de l'Éclat" },
+        { "type": "textarea", "id": "body", "label": "Texte", "default": "Dosé à 5 % de Niacinamide activée (Vitamine B3) et enrichi en Squalane végétal, ce sérum cible l'hyperpigmentation, les taches solaires et les marques post-acné tout en régulant le sébum." },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Présentation du Sérum",
+      "blocks": [
+        {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Notre formule signature",
+            "title": "La Force de l'Éclat",
+            "body": "Dosé à 5 % de Niacinamide activée (Vitamine B3) et enrichi en Squalane végétal, ce sérum cible l'hyperpigmentation, les taches solaires et les marques post-acné tout en régulant le sébum."
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Formulé avec précision",
+            "title": "Douceur & Efficacité",
+            "body": "Son extrait d'argousier (Hippophae rhamnoides), riche en vitamine C et antioxydants, s'associe à une base aqueuse à la glycérine pour apaiser les rougeurs et raviver l'éclat sans film gras."
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Votre rituel quotidien",
+            "title": "Hydratation Durable",
+            "body": "Formule non comédogène adaptée à tous les types de peaux (même grasses ou sensibles). En 3 à 4 semaines d'application matin et soir avec SPF 30+, le teint s'unifie visiblement."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

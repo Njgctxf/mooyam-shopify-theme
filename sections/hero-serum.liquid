@@ -1,0 +1,83 @@
+{% assign hero_url = section.settings.cta_link | default: '/products/mooyam-dark-spot-correcting-glow-serum' %}
+{% if settings.featured_product != blank %}
+  {% assign hero_url = settings.featured_product.url %}
+{% endif %}
+
+<header class="m-hero">
+  <canvas id="mooyam-hero-particles"></canvas>
+
+  <div class="m-hero-content">
+    <div class="m-hero-pill">
+      <span class="m-hero-dot"></span>
+      <span>{{ section.settings.pill_text }}</span>
+    </div>
+    <h1>{{ section.settings.heading }} <em>{{ section.settings.heading_italic }}</em></h1>
+    <p class="m-hero-sub">{{ section.settings.subheading }}</p>
+    <div>
+      <a class="m-btn" href="{{ hero_url }}">
+        <span>{{ section.settings.cta_label }}</span>
+        <span class="m-btn-icon">→</span>
+      </a>
+    </div>
+    <p class="m-hero-proof">{{ section.settings.proof_text }}</p>
+  </div>
+
+  <div class="m-hero-stage">
+    {% if section.settings.hero_image != blank %}
+      {{ section.settings.hero_image | image_url: width: 900 | image_tag: class: 'm-hero-tube', loading: 'eager', fetchpriority: 'high', alt: 'MÔOYAM Dark Spot Correcting Glow Serum' }}
+    {% else %}
+      <img class="m-hero-tube" src="{{ 'mooyam-tube-cutout.png' | asset_url }}" alt="MÔOYAM Dark Spot Correcting Glow Serum" loading="eager" fetchpriority="high" />
+    {% endif %}
+
+    <!-- Botanical Petals -->
+    <div class="m-petal p1" aria-hidden="true">
+      <svg viewBox="0 0 120 140" fill="none"><path d="M64 6C28 24 8 66 20 104C27 125 46 135 64 134C88 132 108 106 108 72C108 38 88 16 64 6Z" fill="#28c766"/><path d="M62 18C56 54 55 92 62 128" stroke="#f6f2e4" stroke-width="2" opacity="0.45"/></svg>
+    </div>
+    <div class="m-petal p2" aria-hidden="true">
+      <svg viewBox="0 0 100 120" fill="none"><path d="M52 5C78 18 94 52 84 84C76 108 52 117 32 108C12 99 4 70 16 42C24 22 38 12 52 5Z" fill="#f6f2e4"/></svg>
+    </div>
+    <div class="m-petal p3" aria-hidden="true">
+      <svg viewBox="0 0 120 140" fill="none"><path d="M64 6C28 24 8 66 20 104C27 125 46 135 64 134C88 132 108 106 108 72C108 38 88 16 64 6Z" fill="#168a41"/><path d="M62 18C56 54 55 92 62 128" stroke="#f6f2e4" stroke-width="2" opacity="0.4"/></svg>
+    </div>
+    <div class="m-petal p4" aria-hidden="true">
+      <svg viewBox="0 0 100 120" fill="none"><path d="M52 5C78 18 94 52 84 84C76 108 52 117 32 108C12 99 4 70 16 42C24 22 38 12 52 5Z" fill="#b92b47"/></svg>
+    </div>
+
+    <div class="m-hero-card left">
+      <span class="m-hc-tag">{{ section.settings.left_tag }}</span>
+      <h4>{{ section.settings.left_title }}</h4>
+      <p>{{ section.settings.left_text }}</p>
+    </div>
+
+    <div class="m-hero-card right">
+      <span class="m-hc-tag">{{ section.settings.right_tag }}</span>
+      <h4>{{ section.settings.right_title }}</h4>
+      <p>{{ section.settings.right_text }}</p>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Hero Sérum MÔOYAM",
+  "settings": [
+    { "type": "text", "id": "pill_text", "label": "Badge supérieur", "default": "Niacinamide 5 % · Squalane Végétal · Argousier" },
+    { "type": "text", "id": "heading", "label": "Titre (partie 1)", "default": "Osez" },
+    { "type": "text", "id": "heading_italic", "label": "Titre (italique)", "default": "révéler votre éclat" },
+    { "type": "textarea", "id": "subheading", "label": "Sous-titre", "default": "Sérum éclat anti-taches 50 ml — Niacinamide 5 %, Squalane végétal & Argousier (5 $ – 15 $)." },
+    { "type": "text", "id": "cta_label", "label": "Texte du bouton", "default": "Commander" },
+    { "type": "url", "id": "cta_link", "label": "Lien du bouton" },
+    { "type": "text", "id": "proof_text", "label": "Preuve sociale", "default": "50 ml / 1,69 fl.oz · Résultats visibles dès 3 à 4 semaines" },
+    { "type": "image_picker", "id": "hero_image", "label": "Image du tube (optionnel)" },
+    { "type": "text", "id": "left_tag", "label": "Carte gauche - Tag", "default": "5 % NIACINAMIDE" },
+    { "type": "text", "id": "left_title", "label": "Carte gauche - Titre", "default": "Action Anti-Taches" },
+    { "type": "text", "id": "left_text", "label": "Carte gauche - Texte", "default": "Estompe taches brunes, marques post-acné et resserre les pores · 50 ml" },
+    { "type": "text", "id": "right_tag", "label": "Carte droite - Tag", "default": "★ 4.8 / 5 · SQUALANE" },
+    { "type": "text", "id": "right_title", "label": "Carte droite - Titre", "default": "Éclat & Hydratation" },
+    { "type": "text", "id": "right_text", "label": "Carte droite - Texte", "default": "Extrait d'argousier antioxydant · Texture fluide non grasse · 3–4 sem." }
+  ],
+  "presets": [
+    { "name": "Hero Sérum MÔOYAM" }
+  ]
+}
+{% endschema %}

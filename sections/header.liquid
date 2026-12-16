@@ -1,0 +1,53 @@
+<header class="m-header">
+  <div class="m-header-inner">
+    <a class="m-logo" href="{{ routes.root_url }}">{{ section.settings.brand_name }}</a>
+
+    <nav class="m-nav" aria-label="Navigation principale">
+      <a href="{{ routes.root_url }}">Accueil</a>
+      <a href="{{ routes.root_url }}#serum-story">Le Sérum</a>
+      <a href="{{ routes.root_url }}#serum-routine">Routine</a>
+      <a href="{{ routes.root_url }}#serum-faq">FAQ</a>
+      <a href="/pages/contact">Contact</a>
+    </nav>
+
+    <div class="m-nav-actions">
+      <a class="m-cart-link" href="{{ routes.cart_url }}" aria-label="Panier">
+        <span>Panier</span>
+        <span class="m-cart-count">{{ cart.item_count }}</span>
+      </a>
+      {% assign order_url = section.settings.cta_link | default: '/products/mooyam-dark-spot-correcting-glow-serum' %}
+      {% if settings.featured_product != blank %}
+        {% assign order_url = settings.featured_product.url %}
+      {% endif %}
+      <a class="m-btn" href="{{ order_url }}">
+        <span>{{ section.settings.cta_label }}</span>
+        <span class="m-btn-icon">→</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "En-tête MÔOYAM",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nom de la marque",
+      "default": "MÔOYAM"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texte du bouton",
+      "default": "Commander"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Lien du bouton Commander"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Aller au contenu principal"
+    },
+    "404": {
+      "title": "Page introuvable",
+      "subtext": "La page demandée n'existe pas ou a été déplacée.",
+      "link": "Retour à l'accueil"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "buy_now": "Commander maintenant",
+      "sold_out": "Épuisé",
+      "quantity": "Quantité"
+    }
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "continue_shopping": "Découvrir le sérum",
+    "checkout": "Passer la commande",
+    "subtotal": "Sous-total",
+    "remove": "Retirer"
+  }
+}

@@ -1,0 +1,38 @@
+<section class="m-section">
+  <div class="m-container" style="max-width:720px;">
+    <div class="m-eyebrow">Support Client</div>
+    <h1 class="m-h2">{{ section.settings.title }}</h1>
+    <p style="color:#2b4a38;margin-bottom:28px;">{{ section.settings.subtitle }}</p>
+
+    <div class="m-order-card">
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <div style="padding:14px 18px;border-radius:14px;background:rgba(22,138,65,0.12);color:#0c2918;font-weight:600;margin-bottom:18px;">
+            Merci ! Votre message a bien été envoyé. Nous vous répondrons en moins de 24h.
+          </div>
+        {% endif %}
+        {{ form.errors | default_errors }}
+
+        <input class="m-input" type="text" name="contact[name]" placeholder="Nom complet *" required />
+        <input class="m-input" type="email" name="contact[email]" placeholder="E-mail *" required />
+        <input class="m-input" type="tel" name="contact[phone]" placeholder="Téléphone (optionnel)" />
+        <textarea class="m-input" name="contact[body]" placeholder="Votre message sur le sérum MÔOYAM..." required></textarea>
+
+        <button class="m-btn m-btn-emerald" type="submit">
+          <span>Envoyer le message</span>
+          <span class="m-btn-icon">→</span>
+        </button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact MÔOYAM",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Contactez-nous" },
+    { "type": "textarea", "id": "subtitle", "label": "Sous-titre", "default": "Une question sur le Dark Spot Correcting Glow Serum ou votre commande ? Écrivez-nous." }
+  ]
+}
+{% endschema %}
