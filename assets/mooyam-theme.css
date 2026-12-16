@@ -662,3 +662,111 @@ textarea.m-input {
   }
   .m-story-grid.reverse .m-story-media { order: 0; }
 }
+
+
+/* ==========================================================================
+   Enhanced Motion, Entrance Staggers, Hover Sheen & Scroll Reveals
+   ========================================================================== */
+
+/* Hero entrance stagger */
+@keyframes m-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.m-hero-pill { animation: m-fade-up 0.7s var(--mooyam-ease) 0.05s both; }
+.m-hero h1 { animation: m-fade-up 0.8s var(--mooyam-ease) 0.14s both; }
+.m-hero-sub { animation: m-fade-up 0.8s var(--mooyam-ease) 0.24s both; }
+.m-hero-content .m-btn { animation: m-fade-up 0.8s var(--mooyam-ease) 0.34s both; }
+.m-hero-proof { animation: m-fade-up 0.8s var(--mooyam-ease) 0.42s both; }
+.m-hero-card.left { animation: m-fade-up 0.9s var(--mooyam-ease) 0.45s both, mp-1 6.5s ease-in-out 1.3s infinite; }
+.m-hero-card.right { animation: m-fade-up 0.9s var(--mooyam-ease) 0.55s both, mp-2 7.2s ease-in-out 1.4s infinite; }
+
+/* Pulsing botanical halo behind tube */
+@keyframes m-halo-pulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.72; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.m-hero-stage::before {
+  animation: m-halo-pulse 5.5s ease-in-out infinite;
+}
+
+/* Button sheen sweep */
+.m-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -130%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.12) 40%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0.12) 60%, transparent 100%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 0.7s var(--mooyam-ease);
+}
+.m-btn:hover::after {
+  left: 150%;
+}
+
+/* Smooth image hover zoom */
+.m-story-media,
+.m-cta-grid > div:last-child,
+#shopify-section-gallery img {
+  overflow: hidden;
+  border-radius: 26px;
+}
+.m-story-media img,
+.m-cta-grid img,
+section img {
+  transition: transform 0.75s var(--mooyam-ease), filter 0.5s var(--mooyam-ease);
+}
+.m-story-media:hover img,
+.m-cta-grid > div:last-child:hover img {
+  transform: scale(1.05);
+}
+
+/* Card hover lift */
+.m-glass-card,
+.m-routine-card,
+.m-acc-item {
+  transition: transform 0.4s var(--mooyam-ease), box-shadow 0.4s var(--mooyam-ease), border-color 0.3s ease;
+}
+.m-glass-card:hover,
+.m-routine-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(40, 199, 102, 0.48);
+  box-shadow: 0 20px 44px rgba(6, 22, 13, 0.18);
+}
+
+/* Scroll reveal animations */
+.m-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.85s var(--mooyam-ease), transform 0.85s var(--mooyam-ease);
+  will-change: opacity, transform;
+}
+.m-reveal.m-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth accordion expand */
+.m-acc-body {
+  display: block;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.42s var(--mooyam-ease), opacity 0.35s ease, padding 0.35s ease;
+}
+.m-acc-item.open .m-acc-body {
+  max-height: 360px;
+  padding-bottom: 20px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-reveal { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

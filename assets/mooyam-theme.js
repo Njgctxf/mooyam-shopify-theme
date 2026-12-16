@@ -113,4 +113,65 @@
 
   if (addCartBtn) addCartBtn.addEventListener("click", () => addToShopifyCart(false));
   if (buyNowBtn) buyNowBtn.addEventListener("click", () => addToShopifyCart(true));
+
+  /* 3D Mouse Tilt on Hero Tube */
+  (function setup3DTilt() {
+    const hero = document.querySelector(".m-hero");
+    const tube = document.querySelector(".m-hero-tube");
+    if (!hero || !tube) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    hero.addEventListener("mousemove", (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+      ty = -((e.clientY - r.top) / r.height - 0.5) * 10;
+    });
+    hero.addEventListener("mouseleave", () => { tx = 0; ty = 0; });
+    function loop() {
+      if (!document.hidden && (window.scrollY || 0) < 950) {
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        tube.style.transform = `perspective(900px) rotateY(${cx.toFixed(2)}deg) rotateX(${cy.toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  /* Staggered Scroll Reveals across all sections */
+  (function setupScrollReveals() {
+    const targets = document.querySelectorAll(
+      ".m-story-grid, .m-glass-card, .m-stat-banner, .m-acc-item, .m-routine-card, .m-cta-grid, .m-h2"
+    );
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("m-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    targets.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.92) {
+        el.classList.add("m-reveal");
+        el.style.transitionDelay = ((idx % 4) * 70) + "ms";
+        io.observe(el);
+      }
+    });
+  })();
+
+  /* Magnetic cursor pull on pill buttons */
+  document.querySelectorAll(".m-btn").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px) scale(1.02)`;
+    });
+    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+  });
 })();
